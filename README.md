@@ -1,5 +1,7 @@
 # FinGuard
 
+**[Live demo → finguard01.streamlit.app](https://finguard01.streamlit.app/)**
+
 Credit card fraud detection with leakage-free evaluation, cost-based alerting and
 per-transaction reason codes, plus an Indian income-tax engine that picks the right regime
 and tells you exactly what to invest and how much it saves.
@@ -12,7 +14,8 @@ and reports numbers that would hold up in production.
 ## Demo
 
 Run it with `uv run --group demo streamlit run app/streamlit_app.py`; deep links like
-`?tab=tax` and `?tab=eval` open a specific tab. <!-- Live demo: add your Streamlit Cloud link here -->
+`?tab=tax` and `?tab=eval` open a specific tab, e.g.
+[the evaluation story](https://finguard01.streamlit.app/?tab=eval).
 
 | Fraud alert desk | Tax planner | How it was evaluated |
 |---|---|---|
@@ -285,7 +288,7 @@ reports/              generated metrics and plots
 - [ ] Verify tax rules against the official Income-tax Act, 2025 text; HRA calculation
 - [x] FastAPI service (`/fraud/score`, `/tax/compute`, `/tax/plan`) + Docker
 - [x] Streamlit demo
-- [ ] Deploy the demo to Streamlit Community Cloud
+- [x] Deploy the demo to Streamlit Community Cloud
 - [x] Bootstrap confidence intervals and probability calibration
 - [ ] Drift monitoring (PSI)
 
