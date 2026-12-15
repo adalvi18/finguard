@@ -1,0 +1,103 @@
+# Income tax rules for a resident individual, FY 2026-27 (tax year 2026-27).
+# Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026; amounts carried over.
+# Sources: secondary summaries of the Finance Act 2025 / Income-tax Act 2025.
+# Verify against the official text before relying on this for filing.
+financial_year: "2026-27"
+act: "Income-tax Act, 2025"
+verified_against_official_text: false
+cess_rate: 0.04
+
+regimes:
+  new:
+    standard_deduction: 75000
+    slabs:            # [upper limit of slab (null = no limit), rate]
+      below_60: &new_slabs
+        - [400000, 0.00]
+        - [800000, 0.05]
+        - [1200000, 0.10]
+        - [1600000, 0.15]
+        - [2000000, 0.20]
+        - [2400000, 0.25]
+        - [null, 0.30]
+      60_to_80: *new_slabs
+      80_plus: *new_slabs
+    rebate: {max_income: 1200000, max_rebate: 60000, marginal_relief: true}
+    surcharge:        # [income above which the rate applies, rate]; capped at 25%
+      - [5000000, 0.10]
+      - [10000000, 0.15]
+      - [20000000, 0.25]
+    deductions: [employer_nps]
+
+  old:
+    standard_deduction: 50000
+    slabs:
+      below_60:
+        - [250000, 0.00]
+        - [500000, 0.05]
+        - [1000000, 0.20]
+        - [null, 0.30]
+      60_to_80:
+        - [300000, 0.00]
+        - [500000, 0.05]
+        - [1000000, 0.20]
+        - [null, 0.30]
+      80_plus:
+        - [500000, 0.00]
+        - [1000000, 0.20]
+        - [null, 0.30]
+    rebate: {max_income: 500000, max_rebate: 12500, marginal_relief: false}
+    surcharge:
+      - [5000000, 0.10]
+      - [10000000, 0.15]
+      - [20000000, 0.25]
+      - [50000000, 0.37]
+    deductions: [employer_nps, sec_80c, nps_1b, health_self, health_parents,
+                 home_loan_interest, hra, professional_tax,
+                 other_deductions]
+
+deductions:
+  sec_80c:
+    label: "PPF, ELSS, EPF, life insurance, home loan principal, tuition, tax-saver FD"
+    section_1961: "80C"
+    section_2025: "123 (Schedule XV)"
+    limit: 150000
+  nps_1b:
+    label: "Own NPS contribution, over and above the 80C limit"
+    section_1961: "80CCD(1B)"
+    section_2025: "124(3)"
+    limit: 50000
+  health_self:
+    label: "Health insurance for self, spouse and children"
+    section_1961: "80D"
+    section_2025: "126"
+    limit: 25000
+    limit_senior: 50000
+  health_parents:
+    label: "Health insurance for parents"
+    section_1961: "80D"
+    section_2025: "126"
+    limit: 25000
+    limit_senior: 50000
+  home_loan_interest:
+    label: "Interest on home loan, self-occupied property"
+    section_1961: "24(b)"
+    section_2025: "22"
+    limit: 200000
+  employer_nps:
+    label: "Employer's NPS contribution (share of basic salary)"
+    section_1961: "80CCD(2)"
+    section_2025: "124"
+    pct_of_basic: {new: 0.14, old: 0.10}
+  hra:
+    label: "HRA exemption (pass in the computed exempt amount)"
+    section_1961: "10(13A)"
+    section_2025: "Schedule III"
+  professional_tax:
+    label: "Professional tax paid"
+    section_1961: "16(iii)"
+    section_2025: "19"
+    limit: 2500
+  other_deductions:
+    label: "Other deductions already computed (80E, 80G, 80TTA ...)"
+    section_1961: "Chapter VI-A"
+    section_2025: "Chapter VIII"

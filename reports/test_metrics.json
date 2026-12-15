@@ -1,0 +1,162 @@
+{
+  "selected": "xgboost+class_weight",
+  "review_cost_per_alert": 5.0,
+  "threshold": 0.94,
+  "threshold_as_probability": 0.42111040208231104,
+  "calibration": {
+    "slope": 0.6978006867514499,
+    "intercept": -2.238239976252524
+  },
+  "deployed_rule": "fixed_threshold",
+  "validation_rule_costs": {
+    "fixed_threshold": {
+      "alerts": 46,
+      "tp": 43,
+      "fp": 3,
+      "fn": 14,
+      "precision": 0.9347826086956522,
+      "recall": 0.7543859649122807,
+      "missed_amount": 4474.860000000001,
+      "caught_amount": 7756.2300000000005,
+      "total_cost": 4704.860000000001
+    },
+    "amount_aware": {
+      "alerts": 68,
+      "tp": 27,
+      "fp": 41,
+      "fn": 30,
+      "precision": 0.39705882352941174,
+      "recall": 0.47368421052631576,
+      "missed_amount": 4490.74,
+      "caught_amount": 7740.35,
+      "total_cost": 4830.74
+    }
+  },
+  "test": {
+    "pr_auc": 0.7962431009047491,
+    "roc_auc": 0.9772208061595795,
+    "recall_at_p90": 0.746666669845581,
+    "recall_at_p80": 0.7599999904632568,
+    "brier": 0.0005144625320099294,
+    "base_rate": 0.001316667251852112,
+    "threshold": 0.94,
+    "precision": 0.8888888888888888,
+    "recall": 0.7466666666666667,
+    "f1": 0.8115942028985508,
+    "tp": 56,
+    "fp": 7,
+    "fn": 19,
+    "tn": 56880,
+    "brier_calibrated": 0.0003963492623777186,
+    "log_loss_raw": 0.0031174260657280684,
+    "log_loss_calibrated": 0.0025459593300063677,
+    "rules": {
+      "fixed_threshold": {
+        "alerts": 63,
+        "tp": 56,
+        "fp": 7,
+        "fn": 19,
+        "precision": 0.8888888888888888,
+        "recall": 0.7466666666666667,
+        "missed_amount": 3634.5400000000004,
+        "caught_amount": 4094.7200000000003,
+        "total_cost": 3949.5400000000004
+      },
+      "amount_aware": {
+        "alerts": 75,
+        "tp": 23,
+        "fp": 52,
+        "fn": 52,
+        "precision": 0.30666666666666664,
+        "recall": 0.30666666666666664,
+        "missed_amount": 2680.55,
+        "caught_amount": 5048.71,
+        "total_cost": 3055.55
+      }
+    },
+    "ci95": {
+      "pr_auc": [
+        0.7038527215915326,
+        0.8783113911561086
+      ],
+      "roc_auc": [
+        0.960181945494284,
+        0.9910210944504015
+      ],
+      "fixed_threshold.precision": [
+        0.8124773550724638,
+        0.9622816212438854
+      ],
+      "fixed_threshold.recall": [
+        0.6533333333333333,
+        0.84
+      ],
+      "fixed_threshold.total_cost": [
+        1246.07325,
+        7391.064
+      ],
+      "amount_aware.precision": [
+        0.21682552996797316,
+        0.403037030039675
+      ],
+      "amount_aware.recall": [
+        0.2,
+        0.41333333333333333
+      ],
+      "amount_aware.total_cost": [
+        1037.97725,
+        6000.204249999998
+      ],
+      "cost_saving_amount_aware": [
+        -156.47100000000023,
+        2932.411249999999
+      ]
+    },
+    "reliability": [
+      {
+        "bin": "[0, 0.0001)",
+        "n": 36041,
+        "frauds": 1,
+        "mean_predicted": 4.032834160871733e-05,
+        "observed_rate": 2.7746177963985462e-05
+      },
+      {
+        "bin": "[0.0001, 0.001)",
+        "n": 18616,
+        "frauds": 8,
+        "mean_predicted": 0.00028185281209229095,
+        "observed_rate": 0.0004297378599054577
+      },
+      {
+        "bin": "[0.001, 0.01)",
+        "n": 2113,
+        "frauds": 4,
+        "mean_predicted": 0.002234196755622062,
+        "observed_rate": 0.001893043066729768
+      },
+      {
+        "bin": "[0.01, 0.1)",
+        "n": 121,
+        "frauds": 5,
+        "mean_predicted": 0.023100955178119786,
+        "observed_rate": 0.04132231404958678
+      },
+      {
+        "bin": "[0.1, 0.5)",
+        "n": 9,
+        "frauds": 1,
+        "mean_predicted": 0.21958486662069732,
+        "observed_rate": 0.1111111111111111
+      },
+      {
+        "bin": "[0.5, 1)",
+        "n": 62,
+        "frauds": 56,
+        "mean_predicted": 0.9284549928287099,
+        "observed_rate": 0.9032258064516129
+      }
+    ],
+    "rows": 56962,
+    "frauds": 75
+  }
+}

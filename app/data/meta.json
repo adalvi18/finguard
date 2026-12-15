@@ -1,0 +1,8 @@
+{
+  "candidate": "xgboost+class_weight",
+  "review_cost": 5.0,
+  "deployed_threshold_prob": 0.42111040208231104,
+  "rule": "fixed_threshold",
+  "rows": 56962,
+  "frauds": 75
+}

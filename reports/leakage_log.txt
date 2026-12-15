@@ -1,0 +1,6 @@
+Running the paper's protocol (SMOTE before a random split)...
+Running the corrected protocol (time split, SMOTE inside training)...
+
+               test_rows  test_frauds  pr_auc  roc_auc  precision  recall     f1  fn
+paper (leaky)     170589        85294  1.0000   1.0000     0.9994  1.0000 0.9997   0
+corrected          56962           75  0.8188   0.9880     0.7059  0.8000 0.7500  15

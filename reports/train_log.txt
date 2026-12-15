@@ -1,0 +1,29 @@
+Split (chronological):
+split   rows  frauds  fraud_rate_%  time_start_h  time_end_h
+train 170884     360         0.211           0.0        33.4
+  val  56961      57         0.100          33.4        40.3
+ test  56962      75         0.132          40.3        48.0
+
+Comparing candidates on validation:
+  logreg+none                  val PR-AUC=0.6077  recall@P90=0.211  (0s)
+  logreg+class_weight          val PR-AUC=0.7559  recall@P90=0.667  (0s)
+  logreg+smote                 val PR-AUC=0.7061  recall@P90=0.439  (0s)
+  random_forest+none           val PR-AUC=0.7723  recall@P90=0.737  (21s)
+  random_forest+class_weight   val PR-AUC=0.7646  recall@P90=0.754  (13s)
+  random_forest+smote          val PR-AUC=0.7706  recall@P90=0.737  (24s)
+  xgboost+none                 val PR-AUC=0.7863  recall@P90=0.754  (1s)
+  xgboost+class_weight         val PR-AUC=0.7904  recall@P90=0.754  (1s)
+  xgboost+smote                val PR-AUC=0.7559  recall@P90=0.737  (1s)
+
+xgboost+class_weight is best on validation; 4 other candidate(s) are within its 95% CI (paired bootstrap on PR-AUC).
+
+Bootstrapping test-set CIs (1000 stratified resamples)...
+
+Selected xgboost+class_weight; threshold 0.94 (= calibrated P(fraud) 0.421)
+Test (56,962 rows, 75 frauds), 95% CIs in brackets:
+  PR-AUC  0.796 [0.704, 0.878]
+  ROC-AUC 0.977 [0.960, 0.991]
+  Brier   raw 0.00051 -> calibrated 0.00040; log loss 0.0031 -> 0.0025
+  fixed_threshold  alerts   63  TP  56  FN  19  precision 88.9% [81.2%, 96.2%]  recall 74.7% [65.3%, 84.0%]  cost EUR 3,950  <- deployed (won on validation)
+  amount_aware     alerts   75  TP  23  FN  52  precision 30.7% [21.7%, 40.3%]  recall 30.7% [20.0%, 41.3%]  cost EUR 3,056
+  amount-aware saves EUR 894 [-156, 2,932] vs fixed threshold
