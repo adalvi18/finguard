@@ -9,6 +9,7 @@ runs without the raw dataset. Tax tab calls the tax engine live.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import altair as alt
@@ -16,9 +17,12 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from finguard.tax.calculator import Profile
-from finguard.tax.format import inr
-from finguard.tax.optimizer import Preferences, optimize
+# On Streamlit Cloud the package isn't installed; import it from the repo's src/.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from finguard.tax.calculator import Profile  # noqa: E402
+from finguard.tax.format import inr  # noqa: E402
+from finguard.tax.optimizer import Preferences, optimize  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 DATA, REPORTS = ROOT / "data", ROOT.parent / "reports"

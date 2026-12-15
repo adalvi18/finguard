@@ -1,0 +1,8 @@
+# Dependencies for the Streamlit demo only (Streamlit Community Cloud reads this file,
+# because it sits next to the entrypoint). The demo uses precomputed fraud scores, so it
+# needs no ML libraries; finguard's tax engine is imported from ../src.
+streamlit==1.68.0
+altair==6.4.0
+pandas==3.1.2
+numpy==2.5.5
+pyyaml==6.0.5
